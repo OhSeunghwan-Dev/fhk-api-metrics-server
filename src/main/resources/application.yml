@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: fhk-api-metrics-server
+
+  datasource:
+    url: jdbc:mariadb://localhost:3306/fhk_metrics
+    username: fhk
+    password: fhk
+    driver-class-name: org.mariadb.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        show_sql: false
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: fhk-api-metrics
+      auto-offset-reset: latest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.fhk.metrics.event"
+    listener:
+      ack-mode: batch
+
+logging:
+  level:
+    com.fhk.metrics: INFO

@@ -1,0 +1,13 @@
+package com.fhk.metrics.dto;
+
+import java.time.LocalDateTime;
+
+public record ApiCallStatResponseDTO(
+        LocalDateTime statDate,   // 보통 YYYY-MM-DD 00:00:00
+        String serviceName,       // chat / notification / member ...
+        String httpMethod,        // GET / POST ...
+        String path,              // /chat/user/me ...
+        int status,               // 200 / 404 ...
+        Long memberId,
+        long count                // 호출 수
+) {}
